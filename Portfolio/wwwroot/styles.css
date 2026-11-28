@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  line-height: 1.5;
+  color: #054bc4;
+  background: #f3f5f8;
+}
+
+main {
+  width: min(42rem, calc(100% - 2rem));
+  margin: 3rem auto;
+}
