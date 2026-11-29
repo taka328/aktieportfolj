@@ -5,6 +5,12 @@ const emptyPortfolio = {
   holdings: [],
 };
 
+const responses = {
+  "/api/portfolio": emptyPortfolio,
+  "/api/watchlist": [],
+  "/api/trades": [],
+};
+
 document.body.innerHTML = `
   <main>
     <section class="summary">
@@ -14,7 +20,7 @@ document.body.innerHTML = `
     </section>
     <section>
       <table>
-        <tbody id="holdings"></tbody>
+        <tbody id="watchlist"></tbody>
       </table>
     </section>
     <section>
@@ -25,8 +31,18 @@ document.body.innerHTML = `
       </form>
       <p id="message"></p>
     </section>
+    <section>
+      <table>
+        <tbody id="holdings"></tbody>
+      </table>
+    </section>
+    <section>
+      <table>
+        <tbody id="trades"></tbody>
+      </table>
+    </section>
   </main>
 `;
 
-global.fetch = () =>
-  Promise.resolve({ ok: true, json: () => Promise.resolve(emptyPortfolio) });
+global.fetch = (url) =>
+  Promise.resolve({ ok: true, json: () => Promise.resolve(responses[url]) });
