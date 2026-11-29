@@ -85,4 +85,18 @@ app.MapPost("/api/trades", async (TradeRequest request, TradingService trading) 
     return Results.Ok(await trading.GetPortfolioAsync());
 });
 
+app.MapGet("/api/trades", async (TradingService trading) =>
+{
+    var trades = await trading.GetTradesAsync();
+
+    return Results.Ok(trades);
+});
+
+app.MapGet("/api/watchlist", async (TradingService trading) =>
+{
+    var watchlist = await trading.GetWatchlistAsync();
+
+    return Results.Ok(watchlist);
+});
+
 app.Run();

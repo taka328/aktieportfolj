@@ -18,19 +18,16 @@
       </section>
 
       <section>
-        <h2>Mina innehav</h2>
+        <h2>Aktielista</h2>
         <table>
           <thead>
             <tr>
               <th>Aktie</th>
-              <th>Antal</th>
-              <th>Snittpris</th>
               <th>Pris nu</th>
-              <th>Värde</th>
-              <th>Vinst</th>
+              <th></th>
             </tr>
           </thead>
-          <tbody id="holdings"></tbody>
+          <tbody id="watchlist"></tbody>
         </table>
       </section>
 
@@ -57,6 +54,39 @@
           <button id="sell-button" type="button">Sälj</button>
         </form>
         <p id="message" role="status"></p>
+      </section>
+
+      <section>
+        <h2>Mina innehav</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Aktie</th>
+              <th>Antal</th>
+              <th>Snittpris</th>
+              <th>Pris nu</th>
+              <th>Värde</th>
+              <th>Vinst</th>
+            </tr>
+          </thead>
+          <tbody id="holdings"></tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Historik</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Tid</th>
+              <th>Aktie</th>
+              <th>Typ</th>
+              <th>Antal</th>
+              <th>Pris</th>
+            </tr>
+          </thead>
+          <tbody id="trades"></tbody>
+        </table>
       </section>
     </main>
   </body>

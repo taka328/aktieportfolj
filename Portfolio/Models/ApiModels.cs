@@ -27,4 +27,7 @@ public record TradeResult(bool Succeeded, string? Error)
     {
         return new TradeResult(false, error);
     }
+
 }
+
+public record WatchlistItem(string Symbol, decimal Price);

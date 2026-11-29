@@ -6,6 +6,18 @@ namespace Portfolio.Services;
 
 public class TradingService
 {
+    public static readonly string[] WatchlistSymbols =
+    {
+        "AAPL",
+        "MSFT",
+        "NVDA",
+        "AMZN",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "JPM",
+    };
+
     private readonly AppDbContext db;
     private readonly PriceService prices;
 
@@ -36,6 +48,8 @@ public class TradingService
                 value - holding.AveragePrice * holding.Quantity));
         }
 
+        holdings.Sort((first, second) => second.Value.CompareTo(first.Value));
+
         var totalValue = cash + holdings.Sum(item => item.Value);
 
         return new PortfolioResponse(
@@ -43,6 +57,31 @@ public class TradingService
             totalValue,
             totalValue - PortfolioCalculator.StartingCash,
             holdings);
+    }
+
+    public async Task<List<Trade>> GetTradesAsync()
+    {
+        return await db.Trades
+    .OrderByDescending(trade => trade.TradedAt)
+    .ThenByDescending(trade => trade.Id)
+    .ToListAsync();
+    }
+
+    public async Task<List<WatchlistItem>> GetWatchlistAsync()
+    {
+        var items = new List<WatchlistItem>();
+
+        foreach (var symbol in WatchlistSymbols)
+        {
+            var stockPrice = await prices.GetPriceAsync(symbol);
+
+            if (stockPrice is not null)
+            {
+                items.Add(new WatchlistItem(symbol, stockPrice.Price));
+            }
+        }
+
+        return items;
     }
 
     public async Task<TradeResult> TradeAsync(TradeRequest request)
