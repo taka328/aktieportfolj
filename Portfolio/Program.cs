@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Portfolio.Data;
+using Portfolio.Models;
 using Portfolio.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -29,6 +30,7 @@ else
 }
 
 builder.Services.AddScoped<PriceService>();
+builder.Services.AddScoped<TradingService>();
 
 var app = builder.Build();
 
@@ -62,6 +64,25 @@ app.MapGet("/api/prices/{symbol}", async (string symbol, PriceService prices) =>
     var stockPrice = await prices.GetPriceAsync(symbol);
 
     return stockPrice is null ? Results.NotFound() : Results.Ok(stockPrice);
+});
+
+app.MapGet("/api/portfolio", async (TradingService trading) =>
+{
+    var portfolio = await trading.GetPortfolioAsync();
+
+    return Results.Ok(portfolio);
+});
+
+app.MapPost("/api/trades", async (TradeRequest request, TradingService trading) =>
+{
+    var result = await trading.TradeAsync(request);
+
+    if (!result.Succeeded)
+    {
+        return Results.BadRequest(new { result.Error });
+    }
+
+    return Results.Ok(await trading.GetPortfolioAsync());
 });
 
 app.Run();
