@@ -2,6 +2,7 @@
 <html lang="sv">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Aktieportfölj</title>
     <link rel="stylesheet" href="/styles.css" />
     <script type="module" src="/app.js" defer></script>
@@ -9,6 +10,54 @@
   <body>
     <main>
       <h1>Aktieportfölj</h1>
+
+      <section class="summary">
+        <p>Kontanter: <span id="cash"></span></p>
+        <p>Totalt värde: <span id="total-value"></span></p>
+        <p>Vinst: <span id="total-profit"></span></p>
+      </section>
+
+      <section>
+        <h2>Mina innehav</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Aktie</th>
+              <th>Antal</th>
+              <th>Snittpris</th>
+              <th>Pris nu</th>
+              <th>Värde</th>
+              <th>Vinst</th>
+            </tr>
+          </thead>
+          <tbody id="holdings"></tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Köp eller sälj</h2>
+        <form id="trade-form">
+          <label for="symbol">Aktie</label>
+          <input
+            id="symbol"
+            name="symbol"
+            type="text"
+            placeholder="T.ex. AAPL"
+            autocomplete="off"
+          />
+          <label for="quantity">Antal</label>
+          <input
+            id="quantity"
+            name="quantity"
+            type="number"
+            min="1"
+            value="1"
+          />
+          <button type="submit">Köp</button>
+          <button id="sell-button" type="button">Sälj</button>
+        </form>
+        <p id="message" role="status"></p>
+      </section>
     </main>
   </body>
 </html>
