@@ -17,3 +17,12 @@ jobs:
         with:
           name: server-linux-x64
           path: publish
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Driftsätt på Render
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: curl -fsS "$DEPLOY_HOOK"
