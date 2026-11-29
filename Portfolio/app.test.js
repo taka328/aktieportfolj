@@ -4,6 +4,9 @@ const {
   prepareSymbol,
   createTradeBody,
   renderPortfolio,
+  renderTrades,
+  renderWatchlist,
+  formatTradeType,
 } = require("./wwwroot/app.js");
 
 describe("formatMoney", () => {
@@ -92,5 +95,55 @@ describe("renderPortfolio", () => {
     expect(rows.length).toBe(1);
     expect(rows[0].children[0].textContent).toBe("AAPL");
     expect(rows[0].children[5].textContent).toBe("$100.00");
+  });
+
+  describe("formatTradeType", () => {
+    test("skriver Köp för ett köp", () => {
+      expect(formatTradeType(true)).toBe("Köp");
+    });
+
+    test("skriver Sälj för en försäljning", () => {
+      expect(formatTradeType(false)).toBe("Sälj");
+    });
+  });
+
+  describe("renderTrades", () => {
+    test("visar varje trade som en rad med typ och pris", () => {
+      renderTrades([
+        {
+          symbol: "AAPL",
+          isBuy: true,
+          quantity: 2,
+          price: 150,
+          tradedAt: "2026-11-29T20:00:00Z",
+        },
+      ]);
+
+      const rows = document.querySelectorAll("#trades tr");
+
+      expect(rows.length).toBe(1);
+      expect(rows[0].children[1].textContent).toBe("AAPL");
+      expect(rows[0].children[2].textContent).toBe("Köp");
+      expect(rows[0].children[4].textContent).toBe("$150.00");
+    });
+
+    test("blir tom när det inte finns några trades", () => {
+      renderTrades([]);
+
+      expect(document.querySelector("#trades").children.length).toBe(0);
+    });
+  });
+
+  describe("renderWatchlist", () => {
+    test("visar varje aktie med pris och en köpknapp", () => {
+      renderWatchlist([{ symbol: "AAPL", price: 200 }]);
+
+      const rows = document.querySelectorAll("#watchlist tr");
+
+      expect(rows.length).toBe(1);
+      expect(rows[0].children[0].textContent).toBe("AAPL");
+      expect(rows[0].children[1].textContent).toBe("$200.00");
+      expect(rows[0].querySelector("button").textContent).toBe("Köp");
+    });
   });
 });

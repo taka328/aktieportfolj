@@ -87,4 +87,41 @@ public class TradingServiceTests
 
         Assert.False(result.Succeeded);
     }
+
+
+    [Fact]
+    public async Task ListsNewestTradeFirst()
+    {
+        await trading.TradeAsync(new TradeRequest("AAPL", 1, true));
+        provider.Quote = new StockQuote("TSLA", 200);
+        await trading.TradeAsync(new TradeRequest("TSLA", 1, true));
+
+        var trades = await trading.GetTradesAsync();
+
+        Assert.Equal(2, trades.Count);
+        Assert.Equal("TSLA", trades[0].Symbol);
+    }
+
+    [Fact]
+    public async Task WatchlistHasAllSymbols()
+    {
+        var watchlist = await trading.GetWatchlistAsync();
+
+        Assert.Equal(TradingService.WatchlistSymbols.Length, watchlist.Count);
+        Assert.Contains(watchlist, item => item.Symbol == "AAPL");
+    }
+
+    [Fact]
+    public async Task ListsBiggestHoldingFirst()
+    {
+        provider.Quote = new StockQuote("AAPL", 100);
+        await trading.TradeAsync(new TradeRequest("AAPL", 5, true));
+        provider.Quote = new StockQuote("TSLA", 200);
+        await trading.TradeAsync(new TradeRequest("TSLA", 1, true));
+
+        var portfolio = await trading.GetPortfolioAsync();
+
+        Assert.Equal("AAPL", portfolio.Holdings[0].Symbol);
+        Assert.Equal("TSLA", portfolio.Holdings[1].Symbol);
+    }
 }
