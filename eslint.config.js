@@ -13,6 +13,7 @@ module.exports = [
         require: "readonly",
         module: "readonly",
         global: "readonly",
+        process: "readonly",
       },
     },
   },
